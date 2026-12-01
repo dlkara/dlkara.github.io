@@ -10,6 +10,22 @@
 - Existing screenshots are historical evidence. Validate the rendered application again after visible changes.
 - Update setup and handoff documentation when prerequisites, commands, routes, or required source materials change.
 
+## Model workflow
+
+Higher models direct lower models. Use the Agent tool with an explicit `model` and `effort`.
+
+| Role | Model | Responsibility |
+| --- | --- | --- |
+| Plan | Opus | Split the requested scope into small tasks. Write a task spec for each: files to change, rules to follow, exact copy for any portfolio text, and completion criteria. |
+| Implement | Haiku | Implement only what the spec says, 1–3 files per task. Stop and report when a decision outside the spec is needed. |
+| Verify | Sonnet | Check Haiku's result against the spec, content facts, build, 1440px and 390px rendering, and the privacy checklist. Pass it, or send fix instructions back to Haiku. |
+
+- Reasoning effort: `medium` for all three models by default. Raise to `high` only when needed (conflicting design choices, the same verification failure repeating, or security/privacy-sensitive work), and state why in the report.
+- Order: Opus spec → user confirmation → Haiku implementation → Sonnet verification (at most 2 rework rounds) → Opus final check → report to the user.
+- If verification still fails after 2 rounds, Opus re-splits the task or asks the user how to proceed.
+- Haiku never writes portfolio claims on its own judgment; Opus fixes the wording in the spec.
+- Start implementation only when the user asks. Confirm the scope before each week's work.
+
 ## General
 
 - Preserve the existing framework, architecture, routing, and component conventions unless there is a clear technical reason to change them.
